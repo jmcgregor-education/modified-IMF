@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intermolecular Forces</title>
+<style>
+  :root {
+    --navy: #1e3a7b;
+    --teal: #3f8fc4;
+    --orange: #e8762b;
+    --purple: #7a4aa0;
+    --green: #5aa04a;
+    --gold: #f2b43a;
+    --ink: #1d2540;
+    --cream: #fbf7ef;
+    --muted: #5b6478;
+    --line: #e3e0d8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--cream);
+  }
+  header {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(122,74,160,.55), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(63,143,196,.55), transparent 45%),
+      var(--navy);
+    color: #fff;
+    padding: 26px 20px 22px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 2rem; letter-spacing: .5px; }
+  header p { margin: 0; color: #e4ecf7; }
+  .band { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .band span {
+    font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 14px; color: #fff;
+  }
+  .b1 { background: var(--purple); } .b2 { background: var(--teal); } .b3 { background: var(--green); }
+  .b4 { background: var(--orange); } .b5 { background: #2f6fb0; }
+
+  nav.toc {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 16px;
+    position: sticky; top: 0; z-index: 5;
+    overflow-x: auto; white-space: nowrap;
+  }
+  nav.toc a { color: var(--navy); text-decoration: none; margin-right: 16px; font-weight: 600; font-size: .95rem; }
+  nav.toc a:hover { color: var(--orange); }
+
+  main { max-width: 880px; margin: 0 auto; padding: 18px; }
+  section {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 4px rgba(30,58,123,.08);
+    border-top: 6px solid var(--teal);
+  }
+  section.s-purple { border-top-color: var(--purple); }
+  section.s-green  { border-top-color: var(--green); }
+  section.s-orange { border-top-color: var(--orange); }
+  section.s-gold   { border-top-color: var(--gold); }
+  section h2 { margin: 0 0 6px; color: var(--navy); font-size: 1.4rem; }
+  section h3 { margin: 22px 0 6px; color: var(--navy); font-size: 1.1rem; }
+  .sub { color: var(--muted); font-size: .95rem; margin: 0 0 12px; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { border: 2px solid var(--line); border-radius: 12px; padding: 14px; background: #fff; }
+  .card h3 { margin: 0 0 4px; }
+  .card.ldf { border-color: var(--gold); }
+  .card.dd  { border-color: var(--teal); }
+  .card.hb  { border-color: var(--orange); }
+  .example { background: #f3f7fb; border-radius: 8px; padding: 8px 10px; font-size: .95rem; margin-top: 8px; }
+  .meter { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+  .bar { height: 10px; border-radius: 6px; background: #e8ebf1; overflow: hidden; margin-top: 4px; }
+  .bar > span { display: block; height: 100%; }
+  .scale { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin-top: 10px; gap: 8px; }
+
+  dl.key dt { font-weight: 700; color: var(--navy); }
+  dl.key dd { margin: 0 0 10px; }
+
+  .tip {
+    background: #eef5fb; border-left: 4px solid var(--teal);
+    border-radius: 8px; padding: 10px 14px; margin: 12px 0;
+  }
+  details { background: #f7f8fb; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+
+  .wordbank {
+    background: #fff7e6; border: 2px dashed var(--gold); border-radius: 10px;
+    padding: 10px 14px; margin: 12px 0; text-align: center;
+  }
+  .wordbank .chips span {
+    display: inline-block; background: #fff; border: 1px solid #e6c46e;
+    border-radius: 14px; padding: 2px 12px; margin: 4px 3px; font-size: .95rem;
+  }
+
+  .q { padding: 10px 0; border-bottom: 1px solid #f0eee8; }
+  .q:last-child { border-bottom: none; }
+  .q label { display: block; font-weight: 600; margin-bottom: 4px; }
+  select {
+    font: inherit; padding: 6px 8px; border-radius: 8px;
+    border: 1px solid #aab4c4; background: #fff; min-width: 200px;
+  }
+  select:disabled { background: #f1f4f8; color: var(--ink); }
+  .fb { font-size: .95rem; margin-top: 6px; min-height: 1.3em; }
+  .fb.ok { color: var(--green); font-weight: 700; }
+  .fb.hint { color: #7a4d00; background: #fff7e6; padding: 6px 10px; border-radius: 6px; }
+  .fb.reveal { color: var(--navy); background: #e8f0fb; padding: 6px 10px; border-radius: 6px; }
+
+  button.check {
+    background: var(--orange); color: #fff; border: none; border-radius: 10px;
+    padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; margin-top: 12px;
+  }
+  button.check:hover { filter: brightness(.95); }
+  button.ghost {
+    background: #fff; color: var(--navy); border: 2px solid var(--navy); border-radius: 10px;
+    padding: 6px 12px; font: inherit; font-weight: 600; cursor: pointer; margin-top: 8px;
+  }
+  .score { margin-left: 12px; font-weight: 700; color: var(--navy); }
+
+  .scene-wrap { margin: 10px 0 4px; }
+  canvas.scene {
+    display: block; width: 100%; max-width: 520px; height: auto;
+    border: 2px solid var(--line); border-radius: 12px; background: var(--cream);
+    touch-action: none; cursor: crosshair;
+  }
+  .status {
+    font-size: .95rem; margin-top: 6px; padding: 6px 10px; border-radius: 8px;
+    background: #f3f7fb; color: var(--ink); max-width: 520px; min-height: 2.2em;
+  }
+  .status.ok { background: #e7f5e3; color: #2f6b25; font-weight: 700; }
+  .tools { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+
+  .part-note { color: var(--muted); font-size: .92rem; margin: 2px 0 8px; }
+  .treemap { text-align: center; margin: 10px 0; }
+  .treemap .root {
+    display: inline-block; background: var(--navy); color: #fff; border-radius: 10px; padding: 6px 14px; font-weight: 700;
+  }
+  .legend-note { font-size: .85rem; color: var(--muted); }
+
+  footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 6px 0 30px; }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    main { padding: 10px; }
+    section { padding: 16px; }
+    select { min-width: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Intermolecular Forces</h1>
+  <p>Molecules stick together. Some sticks are weak. Some sticks are strong.</p>
+  <div class="band">
+    <span class="b1">Think Like Scientists</span>
+    <span class="b2">Collaborate</span>
+    <span class="b3">Create</span>
+    <span class="b4">Solve Real Problems</span>
+    <span class="b5">Change the World</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#learn">1. Learn</a>
+  <a href="#keywords">Key Words</a>
+  <a href="#polar">2. Polar or Nonpolar</a>
+  <a href="#fill">3. Fill In</a>
+  <a href="#cu">4. Check Understanding</a>
+  <a href="#practice">5. Force Practice</a>
+</nav>
+
+<main>
+
+<!-- ================= LEARN ================= -->
+<section id="learn">
+  <h2>Learn: Three Kinds of Sticks</h2>
+  <p class="sub">Today you will look at three sticks. Read each card, then look at the strength bar.</p>
+  <div class="grid3">
+    <div class="card ldf">
+      <h3>1. LDF</h3>
+      <div class="legend-note">London Dispersion Force</div>
+      <ul style="padding-left:18px;margin:8px 0 0">
+        <li>Every molecule has tiny parts inside that move around fast.</li>
+        <li>When they move, they make a tiny, quick stick.</li>
+        <li>This stick is between <strong>ALL</strong> things, even air!</li>
+        <li>It is the <strong>weakest</strong> stick. It does not last long.</li>
+      </ul>
+      <div class="example"><strong>Example:</strong> plastic wrap sticks to itself because of LDF.</div>
+      <div class="meter">How strong?<div class="bar"><span style="width:20%;background:var(--gold)"></span></div></div>
+    </div>
+
+    <div class="card dd">
+      <h3>2. Dipole-Dipole</h3>
+      <ul style="padding-left:18px;margin:8px 0 0">
+        <li>Some molecules are <strong>polar</strong>. They have a <strong>plus</strong> end and a <strong>minus</strong> end, like a magnet.</li>
+        <li>The plus end of one molecule pulls on the minus end of another.</li>
+        <li>This stick is stronger than LDF, but not the strongest.</li>
+      </ul>
+      <div class="example"><strong>Example:</strong> a magnet has a plus end and a minus end that pull together.</div>
+      <div class="meter">How strong?<div class="bar"><span style="width:55%;background:var(--teal)"></span></div></div>
+    </div>
+
+    <div class="card hb">
+      <h3>3. Hydrogen Bonding</h3>
+      <ul style="padding-left:18px;margin:8px 0 0">
+        <li>This is the <strong>strongest</strong> stick of all!</li>
+        <li>It only happens when hydrogen (H) is part of the molecule, like in water.</li>
+        <li>The H makes a very strong pull on another molecule.</li>
+      </ul>
+      <div class="example"><strong>Example:</strong> water drops stick together. That is why rain makes drops!</div>
+      <div class="meter">How strong?<div class="bar"><span style="width:95%;background:var(--orange)"></span></div></div>
+    </div>
+  </div>
+  <div class="scale"><span>LDF: weakest</span><span>Dipole-Dipole: in the middle</span><span>Hydrogen Bonding: strongest</span></div>
+</section>
+
+<!-- ================= KEY WORDS ================= -->
+<section id="keywords" class="s-purple">
+  <h2>Key Words</h2>
+  <dl class="key">
+    <dt>force</dt><dd>a push or a pull.</dd>
+    <dt>molecule</dt><dd>a tiny bit of stuff. It is too small to see.</dd>
+    <dt>plus (+)</dt><dd>one end of a magnet or a molecule.</dd>
+    <dt>minus (&minus;)</dt><dd>the other end.</dd>
+  </dl>
+</section>
+
+<!-- ================= POLAR / NONPOLAR ================= -->
+<section id="polar" class="s-green">
+  <h2>Polar or Nonpolar?</h2>
+  <div class="grid3">
+    <div class="card dd">
+      <h3>Polar molecule</h3>
+      <p style="margin:0">Has a plus end and a minus end. Like a tiny magnet. <strong>Water is polar!</strong></p>
+    </div>
+    <div class="card">
+      <h3>Nonpolar molecule</h3>
+      <p style="margin:0">No plus end, no minus end. Both ends are the same. Like a plain ball. <strong>Oil is nonpolar!</strong></p>
+    </div>
+  </div>
+  <div class="tip"><strong>Rule:</strong> Polar molecules can do Dipole-Dipole and Hydrogen Bonding. Nonpolar molecules can only do LDF.</div>
+  <details>
+    <summary>Which force can each one do?</summary>
+    <p style="margin:8px 0 0"><strong>Polar</strong> (plus and minus ends): Dipole-Dipole, Hydrogen Bonding, and LDF.</p>
+    <p style="margin:4px 0 0"><strong>Nonpolar</strong> (both ends the same): Only LDF.</p>
+  </details>
+</section>
+
+<!-- ================= FILL IN ================= -->
+<section id="fill" class="s-gold">
+  <h2>Fill In the Blanks</h2>
+  <p class="sub">Use the Word Bank. Pick the answer for each blank, then check.</p>
+  <div class="wordbank">
+    <strong>Word Bank</strong>
+    <div class="chips">
+      <span>weak</span><span>weakest</span><span>stronger</span><span>strong</span><span>strongest</span><span>plus</span><span>minus</span><span>water</span><span>plastic wrap</span><span>magnet</span><span>pull</span>
+    </div>
+  </div>
+  <div id="fill-items"></div>
+  <button class="check" onclick="checkItems(GROUPS.fill, 'score-fill')">Check my answers</button>
+  <span class="score" id="score-fill"></span>
+</section>
+
+<!-- ================= CHECK UNDERSTANDING ================= -->
+<section id="cu" class="s-orange">
+  <h2>Check Your Understanding</h2>
+  <p class="sub">Hints show up after a miss. The answer is shown after your third try.</p>
+  <div id="cu-items"></div>
+  <button class="check" onclick="checkItems(GROUPS.cu, 'score-cu')">Check my answers</button>
+  <span class="score" id="score-cu"></span>
+</section>
+
+<!-- ================= FORCE PRACTICE ================= -->
+<section id="practice" class="s-purple">
+  <h2>Force Practice</h2>
+  <p class="sub">Molecules like to stick together. Let's practice!</p>
+
+  <h3>Part 1: Match the Example</h3>
+  <p class="part-note">Use the Word Bank idea: pick the force that fits each example.</p>
+  <div id="p1-items"></div>
+
+  <h3>Part 2: Draw the Stick</h3>
+  <p class="part-note">Each canvas is a drawing task. Use a mouse or your finger.</p>
+
+  <div class="scene-wrap">
+    <strong>Step 1: Trace the dashed line.</strong> The two molecules stick together.
+    <canvas id="scene1" class="scene" width="520" height="200" aria-label="Two O molecules with a dashed stick between them. Drag along the dashed line to trace it."></canvas>
+    <div class="status" id="status1"></div>
+    <div class="tools">Drag along the dashed line until it turns solid.</div>
+  </div>
+
+  <div class="scene-wrap">
+    <strong>Step 2: Trace the hydrogen bond, then circle an H.</strong> The dashed line goes from an H on one water molecule to the O on the other. H is part of water.
+    <canvas id="scene2" class="scene" width="520" height="230" aria-label="Two water molecules. A dashed hydrogen bond runs from an H on the left molecule to the O on the right. Trace it, then click one H to circle it."></canvas>
+    <div class="status" id="status2"></div>
+    <div class="tools">Drag along the dashed hydrogen bond. Then click any H on either molecule. Click again to undo.</div>
+  </div>
+
+  <div class="scene-wrap">
+    <strong>Step 3: Draw your own stick.</strong> Drag from one molecule to the other to draw a dashed stick. Then click a molecule to add a plus (+) or minus (&minus;) sign.
+    <canvas id="scene3" class="scene" width="520" height="200" aria-label="Two O molecules. Drag between them to draw a stick. Click a molecule to add plus or minus signs."></canvas>
+    <div class="status" id="status3"></div>
+    <div class="tools">Click once for +, twice for &minus;, three times to clear.</div>
+  </div>
+
+  <div id="p2-items" style="margin-top:12px"></div>
+
+  <h3>Part 3: Sort the Sticks</h3>
+  <p class="part-note">Write each force's strength and one example. Use the Key Words to help.</p>
+  <div class="treemap"><span class="root">Molecules stick!</span></div>
+  <div id="p3-items"></div>
+
+  <h3>Part 4: Pick the Best Answer</h3>
+  <div id="p4-items"></div>
+
+  <button class="check" onclick="checkAllPractice()">Check Force Practice</button>
+  <span class="score" id="score-practice"></span>
+</section>
+
+</main>
+
+<footer>Chemistry of Us &middot; Intermolecular Forces</footer>
+
+<script>
+/* =========================================================
+   Palette (Chemistry of Us tile)
+   ========================================================= */
+const C = {
+  navy:'#1e3a7b', teal:'#3f8fc4', orange:'#e8762b', purple:'#7a4aa0',
+  green:'#5aa04a', gold:'#f2b43a', ink:'#1d2540', cream:'#fbf7ef',
+  oFill:'#dff0f8', hFill:'#ffffff', grey:'#8a94a6'
+};
+
+/* =========================================================
+   Canvas scenes (Part 2)
+   mode: 'trace'  -> drag along dashed segment
+         'circleH'-> trace + click an H to circle it
+         'stick'  -> draw a stick between molecules + label +/-
+   ========================================================= */
+const SCENES = {};
+
+function makeScene(cfg) {
+  const cv = document.getElementById(cfg.id);
+  const ctx = cv.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = cfg.w * dpr;
+  cv.height = cfg.h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const S = Object.assign({}, cfg, {
+    cv, ctx,
+    traced: new Array(30).fill(false),
+    circled: new Set(),
+    dashes: [],
+    labels: {},
+    down: null, cur: null, drag: false, done: false,
+    status: document.getElementById(cfg.statusId)
+  });
+
+  if (cfg.hbond) S.seg = edge(S.atoms[cfg.hbond[0]], S.atoms[cfg.hbond[1]]);
+
+  cv.addEventListener('pointerdown', e => {
+    cv.setPointerCapture(e.pointerId);
+    const p = pos(S, e);
+    S.down = p; S.cur = p; S.drag = true;
+    if (S.seg) markTrace(S, p);
+    render(S);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!S.drag) return;
+    const p = pos(S, e);
+    S.cur = p;
+    if (S.seg) markTrace(S, p);
+    render(S);
+  });
+  cv.addEventListener('pointerup', e => {
+    if (!S.drag) return;
+    S.drag = false;
+    const p = pos(S, e);
+    onRelease(S, S.down, p);
+    S.cur = null;
+    render(S);
+    check(S);
+  });
+
+  SCENES[cfg.id] = S;
+  render(S);
+  setStatus(S, cfg.intro, false);
+  return S;
+}
+
+function pos(S, e) {
+  const r = S.cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * S.w / r.width, y: (e.clientY - r.top) * S.h / r.height };
+}
+
+function segInfo(seg, p) {
+  const dx = seg.x2 - seg.x1, dy = seg.y2 - seg.y1;
+  const L2 = dx * dx + dy * dy;
+  let t = ((p.x - seg.x1) * dx + (p.y - seg.y1) * dy) / L2;
+  t = Math.max(0, Math.min(1, t));
+  const qx = seg.x1 + t * dx, qy = seg.y1 + t * dy;
+  return { t, d: Math.hypot(p.x - qx, p.y - qy) };
+}
+
+function markTrace(S, p) {
+  const info = segInfo(S.seg, p);
+  if (info.d < 16) {
+    const i = Math.min(S.traced.length - 1, Math.floor(info.t * S.traced.length));
+    S.traced[i] = true;
+  }
+}
+
+function tracedRatio(S) {
+  return S.traced.filter(Boolean).length / S.traced.length;
+}
+
+function atomAt(S, p) {
+  for (let i = 0; i < S.atoms.length; i++) {
+    const a = S.atoms[i];
+    if (Math.hypot(p.x - a.x, p.y - a.y) <= a.r + 4) return i;
+  }
+  return -1;
+}
+
+function onRelease(S, a, b) {
+  const moved = Math.hypot(b.x - a.x, b.y - a.y);
+  if (moved < 8) {
+    const i = atomAt(S, a);
+    if (i < 0) return;
+    if (S.hTargets && S.hTargets.includes(i)) {
+      if (S.circled.has(i)) S.circled.delete(i); else S.circled.add(i);
+    } else if (S.labelable) {
+      const cur = S.labels[i];
+      if (cur === undefined) S.labels[i] = '+';
+      else if (cur === '+') S.labels[i] = '−';
+      else delete S.labels[i];
+    }
+  } else if (S.stick) {
+    const i = atomAt(S, a), j = atomAt(S, b);
+    if (i >= 0 && j >= 0 && i !== j &&
+        !S.dashes.some(d => (d[0] === i && d[1] === j) || (d[0] === j && d[1] === i))) {
+      S.dashes.push([i, j]);
+    }
+  }
+}
+
+function edge(a, b) {
+  const ang = Math.atan2(b.y - a.y, b.x - a.x);
+  return {
+    x1: a.x + Math.cos(ang) * a.r, y1: a.y + Math.sin(ang) * a.r,
+    x2: b.x - Math.cos(ang) * b.r, y2: b.y - Math.sin(ang) * b.r
+  };
+}
+
+function dashedLine(ctx, x1, y1, x2, y2, color, width) {
+  ctx.save();
+  ctx.setLineDash([7, 6]);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.restore();
+}
+
+function render(S) {
+  const ctx = S.ctx;
+  ctx.clearRect(0, 0, S.w, S.h);
+  ctx.fillStyle = C.cream;
+  ctx.fillRect(0, 0, S.w, S.h);
+
+  if (S.seg) {
+    const { x1, y1, x2, y2 } = S.seg;
+    dashedLine(ctx, x1, y1, x2, y2, C.grey, 2.5);
+    const n = S.traced.length;
+    const dx = (x2 - x1) / n, dy = (y2 - y1) / n;
+    ctx.strokeStyle = C.teal;
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    S.traced.forEach((on, i) => {
+      if (!on) return;
+      ctx.beginPath();
+      ctx.moveTo(x1 + dx * i, y1 + dy * i);
+      ctx.lineTo(x1 + dx * (i + 1), y1 + dy * (i + 1));
+      ctx.stroke();
+    });
+    ctx.fillStyle = C.grey;
+    ctx.font = '13px system-ui';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('trace here!', (x1 + x2) / 2, y1 + 26);
+  }
+
+  S.dashes.forEach(([i, j]) => {
+    const e = edge(S.atoms[i], S.atoms[j]);
+    dashedLine(ctx, e.x1, e.y1, e.x2, e.y2, C.orange, 3);
+  });
+
+  if (S.stick && S.drag && S.down && S.cur) {
+    dashedLine(ctx, S.down.x, S.down.y, S.cur.x, S.cur.y, C.orange, 2);
+  }
+
+  if (S.bonds) {
+    S.bonds.forEach(([i, j]) => {
+      const e = edge(S.atoms[i], S.atoms[j]);
+      ctx.save();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = C.navy;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(e.x1, e.y1); ctx.lineTo(e.x2, e.y2); ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  S.atoms.forEach((a, i) => {
+    ctx.beginPath();
+    ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+    ctx.fillStyle = a.el === 'O' ? C.oFill : C.hFill;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = C.navy;
+    ctx.stroke();
+
+    ctx.fillStyle = C.ink;
+    ctx.font = 'bold ' + (a.el === 'O' ? 20 : 14) + 'px system-ui';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(a.el, a.x, a.y);
+
+    if (S.circled.has(i)) {
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r + 7, 0, Math.PI * 2);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = C.gold;
+      ctx.stroke();
+    }
+
+    const lab = S.labels[i];
+    if (lab) {
+      ctx.font = 'bold 24px system-ui';
+      ctx.fillStyle = lab === '+' ? C.orange : C.teal;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(lab, a.x + a.r * 0.75, a.y - a.r * 0.75);
+    }
+  });
+}
+
+function setStatus(S, msg, ok) {
+  S.status.textContent = msg;
+  S.status.classList.toggle('ok', !!ok);
+}
+
+function check(S) {
+  if (S.done) return;
+  const traceOK = !S.seg || tracedRatio(S) >= 0.9;
+  let ok = false, msg = '';
+
+  if (S.mode === 'trace') {
+    ok = traceOK;
+    msg = ok ? S.okMsg : 'Keep dragging along the dashed line until it turns solid.';
+  } else if (S.mode === 'circleH') {
+    const hOK = S.circled.size >= 1;
+    ok = traceOK && hOK;
+    if (!traceOK) msg = 'Drag along the dashed line first.';
+    else if (!hOK) msg = 'Now click any H to circle it.';
+    else msg = S.okMsg;
+  } else if (S.mode === 'stick') {
+    const plus = Object.keys(S.labels).filter(k => S.labels[k] === '+');
+    const minus = Object.keys(S.labels).filter(k => S.labels[k] === '−');
+    if (S.dashes.length === 0) msg = 'Drag from one molecule to the other to draw your stick.';
+    else if (plus.length === 0 || minus.length === 0) msg = 'Click a molecule to add a plus (+). Click again for a minus (−).';
+    else if (plus.length === 1 && minus.length === 1) { ok = true; msg = S.okMsg; }
+    else msg = 'Both ends have the same sign. A magnet needs one + end and one − end.';
+  }
+
+  setStatus(S, msg, ok);
+  if (ok) {
+    S.done = true;
+    S.cv.style.borderColor = C.green;
+  }
+}
+
+/* =========================================================
+   Question engine (dropdown items, 3-try hints)
+   ========================================================= */
+const Q = {};
+const WB = ['weak','weakest','stronger','strong','strongest','plus','minus','water','plastic wrap','magnet','pull'];
+const FORCES = ['LDF','Dipole-Dipole','Hydrogen Bonding'];
+
+function q(id, prompt, options, answer, hints) {
+  Q[id] = { id, prompt, options, answer, hints, reveal: answer };
+  return id;
+}
+
+const GROUPS = {
+  fill: [
+    q('f1', 'LDF example: ____ sticks to itself.', WB, 'plastic wrap',
+      ['Look at the LDF example in the Learn section.', 'You would find this in a kitchen drawer.']),
+    q('f2', 'Dipole-Dipole: The plus end pulls on the ____ end of another molecule.', WB, 'minus',
+      ['The plus end pulls on the OTHER molecule’s end.', 'Plus and minus are the two ends of a magnet.']),
+    q('f3', 'Hydrogen Bonding is the ____ stick of all.', WB, 'strongest',
+      ['Look at the strength scale in the Learn section.', 'It is the top of the scale.']),
+    q('f4', 'Hydrogen Bonding happens in ____.', WB, 'water',
+      ['Look at the sentence about H being part of the molecule.', 'Which molecule has H and O in it?']),
+    q('f5', 'Dipole-Dipole example: A ____ has a plus end and a minus end.', WB, 'magnet',
+      ['Look at the Dipole-Dipole example.', 'Think of the thing that pulls with two ends.']),
+    q('f6', 'Hydrogen Bonding example: ____ drops stick together.', WB, 'water',
+      ['Look at the Hydrogen Bonding example.', 'That is why rain makes drops!']),
+    q('f7', 'LDF is the ____ stick of the three.', WB, 'weakest',
+      ['Look at the strength bar on the LDF card.', 'It does not last long.']),
+    q('f8', 'Dipole-Dipole is ____ than LDF, but not the strongest.', WB, 'stronger',
+      ['Compare the Dipole-Dipole card to the LDF card.', 'Dipole-Dipole is the middle stick.'])
+  ],
+  cu: [
+    q('c1', '1. Which force is the strongest?', FORCES, 'Hydrogen Bonding',
+      ['Look at the scale at the bottom of the Learn section.', 'It is "the strongest stick of all."']),
+    q('c2', '2. Which force is between ALL things, even tiny ones?', FORCES, 'LDF',
+      ['Think about the force that is even between air molecules.', 'It is the weakest stick.']),
+    q('c3', '3. Water drops stick together. Which force makes that happen?', FORCES, 'Hydrogen Bonding',
+      ['Which stick happens in water?', 'It is the strongest stick.']),
+    q('c4', '4. A molecule with a plus end and a minus end is called ______.', ['polar','nonpolar'], 'polar',
+      ['Think about a magnet.', 'A molecule with two different ends.']),
+    q('c5', '5. A nonpolar molecule can only do which force?', FORCES, 'LDF',
+      ['Nonpolar means both ends are the same.', 'Only one force is left for molecules with no plus or minus end.'])
+  ],
+  p1: [
+    q('p1a', 'Plastic wrap sticks to itself. It is a tiny, quick stick. I think it is ______.', FORCES, 'LDF',
+      ['Is this the tiny, quick stick or the strong one?', 'The tiny, quick stick is LDF.']),
+    q('p1b', 'A magnet has a plus end and a minus end. I think it is ______.', FORCES, 'Dipole-Dipole',
+      ['Which force pulls the plus end to the minus end?', 'It is the magnet force.']),
+    q('p1c', 'Water drops stick together. It is the strongest stick. I think it is ______.', FORCES, 'Hydrogen Bonding',
+      ['Which force is the strongest?', 'It is the force that happens in water.'])
+  ],
+  p2: [
+    q('p2a', 'Step 1: Which force is a tiny, quick stick like this one?', FORCES, 'LDF',
+      ['It is a tiny, quick stick.', 'It is the weakest stick.']),
+    q('p2b', 'Step 2: Which force makes the strongest stick in water?', FORCES, 'Hydrogen Bonding',
+      ['Water is part of the answer.', 'It is the strongest stick.']),
+    q('p2c', 'Step 3: Which force pulls like a magnet?', FORCES, 'Dipole-Dipole',
+      ['A plus end and a minus end pull together.', 'It is the force in the middle.'])
+  ],
+  p3: [
+    q('p3a', 'LDF: How strong?', ['Weak','In the middle','Strongest'], 'Weak',
+      ['It is the weakest stick.', 'Think about plastic wrap.']),
+    q('p3b', 'LDF: One example', ['Plastic wrap','Magnet','Water drops'], 'Plastic wrap',
+      ['Which example is LDF?', 'It sticks to itself.']),
+    q('p3c', 'Dipole-Dipole: How strong?', ['Weak','In the middle','Strongest'], 'In the middle',
+      ['It is stronger than LDF but not the strongest.', 'It sits in the middle of the scale.']),
+    q('p3d', 'Dipole-Dipole: One example', ['Plastic wrap','Magnet','Water drops'], 'Magnet',
+      ['Which example has a plus end and a minus end?', 'It is like a magnet.']),
+    q('p3e', 'Hydrogen Bonding: How strong?', ['Weak','In the middle','Strongest'], 'Strongest',
+      ['It is the strongest stick of all.', 'It is at the top of the scale.']),
+    q('p3f', 'Hydrogen Bonding: One example', ['Plastic wrap','Magnet','Water drops'], 'Water drops',
+      ['Which example happens in water?', 'Water drops stick together.'])
+  ],
+  p4: [
+    q('p4a', '1. Which force is between ALL things, even tiny ones?', ['A) LDF','B) Dipole-Dipole','C) Hydrogen Bonding'], 'A) LDF',
+      ['It is the weakest stick.', 'Think about the force even air has.']),
+    q('p4b', '2. A plus end pulls on a minus end, like a magnet. Which force is this?', ['A) LDF','B) Dipole-Dipole','C) Hydrogen Bonding'], 'B) Dipole-Dipole',
+      ['This is the magnet force.', 'It is stronger than LDF but not the strongest.']),
+    q('p4c', '3. Water drops stick together. Which force makes that happen?', ['A) Dipole-Dipole','B) Hydrogen Bonding','C) LDF'], 'B) Hydrogen Bonding',
+      ['It is the strongest stick.', 'Water is the molecule in this example.'])
+  ]
+};
+
+const CONTAINERS = {
+  'fill-items': GROUPS.fill, 'cu-items': GROUPS.cu,
+  'p1-items': GROUPS.p1, 'p2-items': GROUPS.p2,
+  'p3-items': GROUPS.p3, 'p4-items': GROUPS.p4
+};
+
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+function renderAll() {
+  Object.keys(CONTAINERS).forEach(cid => {
+    const box = document.getElementById(cid);
+    box.innerHTML = CONTAINERS[cid].map(id => {
+      const it = Q[id];
+      const opts = ['<option value="">-- choose --</option>']
+        .concat(it.options.map(o => '<option value="' + esc(o) + '">' + esc(o) + '</option>')).join('');
+      return '<div class="q" id="row-' + id + '">' +
+        '<label for="sel-' + id + '">' + esc(it.prompt) + '</label>' +
+        '<select id="sel-' + id + '">' + opts + '</select>' +
+        '<div class="fb" id="fb-' + id + '"></div>' +
+        '</div>';
+    }).join('');
+  });
+}
+
+function attemptItem(id) {
+  const it = Q[id];
+  const row = document.getElementById('row-' + id);
+  if (row.dataset.done === '1') return true;
+  const sel = document.getElementById('sel-' + id);
+  const fb = document.getElementById('fb-' + id);
+  if (!sel.value) { fb.className = 'fb'; fb.textContent = 'Pick an answer first.'; return false; }
+  if (sel.value === it.answer) {
+    fb.className = 'fb ok'; fb.textContent = 'Nice. That is right!';
+    row.dataset.done = '1'; sel.disabled = true;
+    return true;
+  }
+  const n = parseInt(row.dataset.attempts || '0', 10) + 1;
+  row.dataset.attempts = n;
+  if (n === 1) { fb.className = 'fb hint'; fb.textContent = 'Not quite. Hint: ' + it.hints[0]; }
+  else if (n === 2) { fb.className = 'fb hint'; fb.textContent = 'Still not. Hint: ' + it.hints[1]; }
+  else {
+    fb.className = 'fb reveal'; fb.textContent = 'The answer is: ' + it.reveal;
+    sel.value = it.answer; row.dataset.done = '1'; sel.disabled = true;
+  }
+  return false;
+}
+
+function countDone(ids) {
+  return ids.filter(id => document.getElementById('row-' + id).dataset.done === '1').length;
+}
+
+function checkItems(ids, scoreId) {
+  ids.forEach(attemptItem);
+  document.getElementById(scoreId).textContent = countDone(ids) + ' of ' + ids.length + ' correct so far';
+}
+
+function checkAllPractice() {
+  const all = GROUPS.p1.concat(GROUPS.p2, GROUPS.p3, GROUPS.p4);
+  all.forEach(attemptItem);
+  document.getElementById('score-practice').textContent = countDone(all) + ' of ' + all.length + ' correct so far';
+}
+
+/* =========================================================
+   Scene definitions
+   ========================================================= */
+makeScene({
+  id: 'scene1', statusId: 'status1', w: 520, h: 200, mode: 'trace',
+  atoms: [{ x: 120, y: 100, r: 42, el: 'O' }, { x: 400, y: 100, r: 42, el: 'O' }],
+  seg: { x1: 162, y1: 100, x2: 358, y2: 100 },
+  intro: 'Drag your mouse or finger along the dashed line.',
+  okMsg: 'Step 1 complete! The stick is traced.'
+});
+
+makeScene({
+  id: 'scene2', statusId: 'status2', w: 520, h: 230, mode: 'circleH',
+  atoms: [
+    { x: 120, y: 120, r: 34, el: 'O' },   // 0: left O
+    { x: 100, y: 55,  r: 18, el: 'H' },   // 1: left H (covalent)
+    { x: 185, y: 120, r: 18, el: 'H' },   // 2: left H that reaches across
+    { x: 400, y: 120, r: 34, el: 'O' },   // 3: right O
+    { x: 360, y: 192, r: 18, el: 'H' },   // 4: right H (covalent)
+    { x: 445, y: 192, r: 18, el: 'H' }    // 5: right H (covalent)
+  ],
+  bonds: [[0, 1], [0, 2], [3, 4], [3, 5]],
+  hTargets: [1, 2, 4, 5],
+  hbond: [2, 3],
+  intro: 'Trace the dashed hydrogen bond from the H on the left to the O on the right, then click any H to circle it.',
+  okMsg: 'Step 2 complete! The H on one molecule is pulled to the O on the other. That is hydrogen bonding.'
+});
+
+makeScene({
+  id: 'scene3', statusId: 'status3', w: 520, h: 200, mode: 'stick',
+  stick: true, labelable: true,
+  atoms: [{ x: 150, y: 100, r: 46, el: 'O' }, { x: 370, y: 100, r: 46, el: 'O' }],
+  intro: 'Drag from one molecule to the other to draw a stick. Then click molecules to add + or −.',
+  okMsg: 'Step 3 complete! One plus end and one minus end, like a magnet.'
+});
+
+/* ---------- start ---------- */
+renderAll();
+</script>
+</body>
+</html>
