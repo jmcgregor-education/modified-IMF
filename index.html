@@ -148,6 +148,35 @@
 
   footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 6px 0 30px; }
 
+  /* Finish / report */
+  .fields { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0 4px; }
+  .fields label { display: flex; flex-direction: column; font-weight: 600; gap: 4px; }
+  .fields input { font: inherit; padding: 6px 8px; border: 1px solid #aab4c4; border-radius: 8px; min-width: 200px; }
+  #report { margin-top: 16px; }
+  .report { border: 2px solid var(--navy); border-radius: 12px; padding: 18px; background: #fff; }
+  .report h2 { margin: 0 0 6px; font-size: 1.25rem; color: var(--navy); }
+  .report h3 { margin: 16px 0 6px; font-size: 1.02rem; color: var(--navy); }
+  .summary-box { background: #f3f7fb; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+  table.rt { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  table.rt th, table.rt td { border: 1px solid #d8dde6; padding: 6px 8px; text-align: left; vertical-align: top; }
+  table.rt th { background: #eef3fa; color: var(--navy); }
+  .res-ok { color: var(--green); font-weight: 700; }
+  .res-hint { color: #7a4d00; font-weight: 700; }
+  .res-no { color: #b03a2e; font-weight: 700; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .shots img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+  .shots figcaption { font-size: .85rem; color: var(--muted); }
+
+  @media print {
+    @page { margin: .6in; }
+    body * { visibility: hidden; }
+    #report, #report * { visibility: visible; }
+    #report { position: absolute; left: 0; top: 0; width: 100%; margin: 0; }
+    .report { border: none; padding: 0; }
+    .shots img { max-width: 220px; }
+    table.rt, .summary-box, figure { break-inside: avoid; }
+  }
+
   @media (max-width: 560px) {
     body { font-size: 16px; }
     main { padding: 10px; }
@@ -326,6 +355,18 @@
   <button class="check" onclick="checkAllPractice()">Check Force Practice</button>
   <span class="score" id="score-practice"></span>
 </section>
+
+  <section id="finish" class="s-orange">
+    <h2>Finish: My Report</h2>
+    <p class="sub">Type your name and today's date, then build your report. Print it or hand it in.</p>
+    <div class="fields">
+      <label>Name <input id="stu-name" type="text" autocomplete="off"></label>
+      <label>Date <input id="stu-date" type="date"></label>
+    </div>
+    <button class="check" onclick="buildReport()">Build my report</button>
+    <button class="ghost" onclick="buildReport(); setTimeout(() => window.print(), 150);">Print</button>
+    <div id="report"></div>
+  </section>
 
 </main>
 
@@ -715,6 +756,7 @@ function attemptItem(id) {
   else if (n === 2) { fb.className = 'fb hint'; fb.textContent = 'Still not. Hint: ' + it.hints[1]; }
   else {
     fb.className = 'fb reveal'; fb.textContent = 'The answer is: ' + it.reveal;
+    row.dataset.last = sel.value;
     sel.value = it.answer; row.dataset.done = '1'; sel.disabled = true;
   }
   return false;
@@ -770,6 +812,77 @@ makeScene({
   intro: 'Drag from one molecule to the other to draw a stick. Then click molecules to add + or −.',
   okMsg: 'Step 3 complete! One plus end and one minus end, like a magnet.'
 });
+
+/* =========================================================
+   Student report
+   ========================================================= */
+function buildReport() {
+  const name = document.getElementById('stu-name').value.trim() || '________________';
+  const date = document.getElementById('stu-date').value || '________________';
+  const sections = [
+    ['Fill In the Blanks', GROUPS.fill],
+    ['Check Your Understanding', GROUPS.cu],
+    ['Force Practice: Part 1', GROUPS.p1],
+    ['Force Practice: Part 2 Questions', GROUPS.p2],
+    ['Force Practice: Part 3', GROUPS.p3],
+    ['Force Practice: Part 4', GROUPS.p4]
+  ];
+  let total = 0, correct = 0, firstTry = 0;
+  let body = '';
+
+  const scenes = [
+    ['scene1', 'Step 1: Trace the stick'],
+    ['scene2', 'Step 2: Trace the hydrogen bond and circle an H'],
+    ['scene3', 'Step 3: Draw your own stick']
+  ];
+  body += '<h3>Part 2: Drawings</h3><div class="shots">';
+  scenes.forEach(([id, label]) => {
+    const S = SCENES[id];
+    total++;
+    if (S.done) correct++;
+    body += '<figure><img src="' + S.cv.toDataURL() + '" alt="' + esc(label) + '"><figcaption>' +
+            esc(label) + ': <strong>' + (S.done ? 'Complete' : 'Not complete') + '</strong></figcaption></figure>';
+  });
+  body += '</div>';
+
+  sections.forEach(([title, ids]) => {
+    body += '<h3>' + esc(title) + '</h3><table class="rt"><tr><th>Question</th><th>My answer</th><th>Result</th></tr>';
+    ids.forEach(id => {
+      const it = Q[id];
+      const row = document.getElementById('row-' + id);
+      const sel = document.getElementById('sel-' + id);
+      const done = row.dataset.done === '1';
+      const att = parseInt(row.dataset.attempts || '0', 10);
+      const shown = done && att >= 3;
+      const mine = shown ? (row.dataset.last || 'No answer') : (sel.value || 'No answer');
+      let res, cls;
+      total++;
+      if (!done) {
+        res = sel.value ? 'Not checked yet' : 'Not finished';
+        cls = 'res-no';
+      } else if (shown) {
+        res = 'Answer shown: ' + it.reveal;
+        cls = 'res-no';
+      } else {
+        correct++;
+        if (att === 0) { firstTry++; res = 'Correct'; cls = 'res-ok'; }
+        else { res = 'Correct after ' + att + (att === 1 ? ' try' : ' tries'); cls = 'res-hint'; }
+      }
+      body += '<tr><td>' + esc(it.prompt) + '</td><td>' + esc(mine) + '</td><td class="' + cls + '">' + esc(res) + '</td></tr>';
+    });
+    body += '</table>';
+  });
+
+  const pct = Math.round(correct / total * 100);
+  const summary = '<div class="summary-box"><strong>Score:</strong> ' + correct + ' of ' + total +
+    ' correct (' + pct + '%) &nbsp;&middot;&nbsp; <strong>Correct on first try:</strong> ' + firstTry + ' of ' + total + '</div>';
+
+  document.getElementById('report').innerHTML =
+    '<div class="report"><h2>Intermolecular Forces: My Report</h2>' +
+    '<p><strong>Name:</strong> ' + esc(name) + ' &nbsp;&nbsp; <strong>Date:</strong> ' + esc(date) + '</p>' +
+    summary + body + '</div>';
+  document.getElementById('report').scrollIntoView({ behavior: 'smooth' });
+}
 
 /* ---------- start ---------- */
 renderAll();
